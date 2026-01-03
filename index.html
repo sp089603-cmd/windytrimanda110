@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windy Tri Maymanda | Ultra Animated Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#05010d;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* PARTICLES */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    z-index:10;
+}
+
+nav h1{
+    font-weight:800;
+    background:linear-gradient(90deg,#00ffe7,#ff00ff,#00c6ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    position:relative;
+}
+
+nav ul li a::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    background:#00ffe7;
+    bottom:-5px;
+    left:0;
+    transition:.4s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:3.5rem;
+    background:linear-gradient(90deg,#00ffe7,#ff00ff,#00c6ff);
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:shimmer 4s infinite linear;
+}
+
+.hero p{
+    margin:20px 0 30px;
+    font-size:1.3rem;
+    opacity:.85;
+}
+
+.hero button{
+    padding:16px 45px;
+    border:none;
+    border-radius:40px;
+    background:#00ffe7;
+    color:black;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 0 25px #00ffe7;
+    transition:.4s;
+}
+
+.hero button:hover{
+    transform:scale(1.15);
+    box-shadow:0 0 60px #00ffe7;
+}
+
+/* FOTO PROFIL */
+.profile-wrapper{
+    display:flex;
+    justify-content:center;
+    margin-bottom:25px;
+}
+
+.profile-img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid transparent;
+    background:
+      linear-gradient(#05010d,#05010d) padding-box,
+      linear-gradient(90deg,#00ffe7,#ff00ff,#00c6ff) border-box;
+    box-shadow:0 0 40px rgba(0,255,231,.7);
+    animation:floatPhoto 5s ease-in-out infinite;
+}
+
+@keyframes floatPhoto{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+    100%{transform:translateY(0)}
+}
+
+/* ORBS */
+.orb{
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.6;
+    animation:float 10s infinite alternate;
+}
+.orb.one{background:#ff00ff; top:20%; left:10%;}
+.orb.two{background:#00c6ff; bottom:20%; right:10%;}
+
+@keyframes float{
+    to{transform:translateY(-80px)}
+}
+
+/* SECTION */
+section{
+    padding:120px 50px;
+    opacity:0;
+    transform:translateY(80px);
+    transition:1s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.title{
+    text-align:center;
+    font-size:2.7rem;
+    margin-bottom:60px;
+}
+
+/* GRID & CARD */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(15px);
+    transition:.5s;
+}
+
+.card:hover{
+    transform:translateY(-15px) scale(1.05);
+    box-shadow:0 0 40px rgba(0,255,231,.6);
+}
+
+/* CONTACT */
+.contact-wrapper{
+    max-width:1000px;
+    margin:auto;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact-info h3{
+    font-size:1.8rem;
+    background:linear-gradient(90deg,#00ffe7,#ff00ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.contact-item{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+}
+
+.contact-form{
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:12px;
+    background:rgba(0,0,0,0.3);
+    color:white;
+}
+
+.contact-form button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#00ffe7,#00c6ff);
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(0,255,231,.6);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,255,255,0.05);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav{padding:15px 25px}
+    .contact-grid{grid-template-columns:1fr}
+    .hero h2{font-size:2.5rem}
+}
+
+@keyframes shimmer{
+    to{background-position:300%}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<nav>
+<h1>PORTOFOLIO SAYA</h1>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero show" id="home">
+<div>
+
+<div class="profile-wrapper">
+<img src="pro.jpg" class="profile-img" alt="Windy Tri Maymanda">
+</div>
+
+<h2>Windy Tri Maymanda</h2>
+<p>Ultra Creative Web Developer & UI Designer</p>
+<button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+Contact Me
+</button>
+
+</div>
+</section>
+
+<section id="about">
+<h2 class="title">About Me</h2>
+<div class="grid">
+<div class="card">Web Developer fokus animasi & visual modern.</div>
+<div class="card">Membangun website estetik & kompetitif.</div>
+</div>
+</section>
+
+<section id="skills">
+<h2 class="title">Skills</h2>
+<div class="grid">
+<div class="card">HTML5</div>
+<div class="card">CSS Animation</div>
+<div class="card">JavaScript</div>
+<div class="card">UI / UX</div>
+<div class="card">Digital Marketing</div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="title">Projects</h2>
+<div class="grid">
+<div class="card">Problem Solving</div>
+<div class="card">Kerja Tim</div>
+<div class="card">Sense Desain</div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="title">Contact Me</h2>
+<div class="contact-wrapper">
+<div class="contact-grid">
+
+<div class="contact-info">
+<h3>Let's Work Together</h3>
+<div class="contact-item">📍 Indonesia</div>
+<div class="contact-item">📧 windytrimanda@gmail.com</div>
+<div class="contact-item">💼 Web Developer & UI Designer</div>
+</div>
+
+<div class="contact-form">
+<input placeholder="Nama Lengkap">
+<input placeholder="Email Aktif">
+<textarea rows="5" placeholder="Tulis pesan..."></textarea>
+<button>Kirim Pesan</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer>© WINDY TRI MAYMANDA</footer>
+
+<script>
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+for(let i=0;i<120;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+dx:Math.random()-0.5,
+dy:Math.random()-0.5
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#00ffe7";
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.x+=p.dx;
+p.y+=p.dy;
+if(p.x<0||p.x>canvas.width) p.dx*=-1;
+if(p.y<0||p.y>canvas.height) p.dy*=-1;
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top < window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+});
+</script>
+
+</body>
+</html>
